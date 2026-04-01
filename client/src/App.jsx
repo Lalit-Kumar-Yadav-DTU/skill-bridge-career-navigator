@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 
 function App() {
   const [jobs, setJobs] = useState([]);
@@ -10,7 +11,7 @@ function App() {
   const [completedSteps, setCompletedSteps] = useState({}); // For "Update" functionality
 
   useEffect(() => {
-    axios.get('http://localhost:5000/api/jobs')
+    axios.get(`${API_BASE_URL}/api/jobs`)
       .then(res => setJobs(res.data))
       .catch(err => console.error("Fetch Error", err));
   }, []);
@@ -19,7 +20,7 @@ function App() {
     setLoading(true);
     setResult(null);
     try {
-      const response = await axios.post('http://localhost:5000/api/analyze', {
+      const response = await axios.post(`${API_BASE_URL}/api/analyze`, {
         resumeText,
         jobId: selectedJob
       });
