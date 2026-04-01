@@ -6,8 +6,18 @@ const path = require('path');
 require('dotenv').config();
 
 const app = express();
-app.use(cors());
+
+const corsOptions = {
+    origin: [
+        "http://localhost:5173", 
+        "https://skill-bridge-career-navigator.onrender.com"  
+    ],
+    methods: ["GET", "POST"],
+    credentials: true
+};
+app.use(cors(corsOptions));
 app.use(express.json());
+
 
 // Initialize Gemini with your 2026 model
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
