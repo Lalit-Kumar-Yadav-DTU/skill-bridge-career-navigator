@@ -40,7 +40,7 @@ function App() {
     <div style={{ padding: '40px', fontFamily: 'system-ui, sans-serif', maxWidth: '900px', margin: 'auto', color: '#333' }}>
       <header style={{ textAlign: 'center', marginBottom: '40px' }}>
         <h1>🚀 Skill-Bridge Career Navigator</h1>
-        <p><strong>Candidate:</strong> Lalit Kumar Yadav | Palo Alto Networks SWE Case Study</p>
+        <p><strong>Candidate:</strong> Lalit Kumar Yadav</p>
       </header>
 
       <div style={{ display: 'grid', gap: '20px', backgroundColor: '#fff', padding: '30px', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}>
